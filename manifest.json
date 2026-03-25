@@ -1,0 +1,59 @@
+{
+	"_version": "1.14.0",
+	"sap.app": {
+		"id": "ns.TimelineTypeCard",
+		"type": "card",
+		"title": "Timeline Card Brownbag",
+		"subTitle": "",
+		"applicationVersion": {
+			"version": "1.0.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+        "deviceTypes": {"desktop": true, "phone": true, "tablet": true},
+		"icons": {
+			"icon": "sap-icon://activity-items"
+		}
+	},
+	"sap.card": {
+		"type": "Timeline",
+        "designtime": "dt/configuration",
+		"header": {
+			"title": "New Hire Logs",
+			"subTitle": "Employee registration",
+			"icon": {
+				"src": "sap-icon://desktop-mobile"
+			},
+			"status": {
+				"text": "7 of 20"
+			}
+		},
+		"data": {
+				"request": {
+					"url": "{{destinations.key}}/odata/v4/catalog/Projects"
+				},
+				"path": "/value"
+		},
+		"content": {
+			"item": {
+				"title": {
+					"value": "{Name}"
+				},
+				"description": {
+					"value": "{Status}"
+				}
+			}
+		},
+		"configuration": {
+			"destinations": {
+				"key": {
+					"name": "Data_for_Cards"
+				}
+			}
+		}
+	},
+    "sap.platform.mobilecards": {
+        "compatible": false
+    }
+}
